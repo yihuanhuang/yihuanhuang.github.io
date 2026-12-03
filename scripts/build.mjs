@@ -101,7 +101,7 @@ function preparePage(html, target) {
   'assets/late-swarm/framework.png', 'assets/late-swarm/commitment-results.png', 'assets/late-swarm/motion-style-results.png',
   'assets/late-swarm/compositional-mission.png', 'assets/late-swarm/state-dependent-realization.png',
   'assets/westlake/mount-validation.png', 'assets/westlake/horizontal-error.png', 'assets/nomad/preprocessing-evaluation.png',
-  'assets/nomad/deployment-pipeline.png', 'assets/vla/block-validation.svg', 'assets/vla/bottle-validation.svg', 'assets/vla/gripper-candidates.svg', 'assets/course/stirling-engine/model-comparison.png',
+  'assets/nomad/deployment-pipeline.png', 'assets/vla/fig03-expanded-validation.png', 'assets/vla/fig-training-rmse-18000.png', 'assets/vla/fig-gripper-comparison.png', 'assets/course/stirling-engine/model-comparison.png',
   'assets/course/stirling-engine/cosimulation-en.png'
  ]);
  const sizeFor = src => {
