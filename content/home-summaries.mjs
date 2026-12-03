@@ -1,5 +1,6 @@
 // Homepage-only copy; detail-page summaries and metadata retain their own source.
 export const homeSummaries = {
+ 'vla': 'Built the data, training, evaluation, and deployment path for π0.5 on a laboratory dual-arm humanoid, covering color-directed block pick-and-place and a two-arm bottle handover task.',
  'end-effector-stabilization': 'Stabilized a real arm’s end effector under base motion by correcting camera geometry and separating joint-induced motion from external disturbances in visual feedback.',
  'late-swarm': 'Designed a language-guided UAV framework in Gazebo that resolves formation geometry, assignments, and timing when the required swarm state and motion constraints become available.',
  'nomad-navigation': 'Adapted pretrained NoMaD for navigation on TITA through camera-specific preprocessing, interactive goal handling, and integration of predicted waypoints with velocity control.',

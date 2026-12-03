@@ -1,7 +1,7 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join, resolve, dirname } from 'node:path';
-import { projects, competitionProjects } from '../content/projects.mjs';
+import { projects, currentWorkProjects, competitionProjects } from '../content/projects.mjs';
 import { courseProjects } from '../content/course-projects.mjs';
 
 const root = fileURLToPath(new URL('../dist/',import.meta.url));
@@ -35,8 +35,18 @@ for(const path of pages){
  }
  if(/href="#"|TODO|placeholder|TBD/.test(html))errors.push(`${path}: unfinished public content`);
 }
-const expectedPages = projects.length + competitionProjects.length + courseProjects.length + 1;
+const expectedPages = projects.length + currentWorkProjects.length + competitionProjects.length + courseProjects.length + 1;
 if(pages.length!==expectedPages)errors.push(`Expected ${expectedPages} pages; found ${pages.length}`);
 const home=await readFile(join(root,'index.html'),'utf8');
-for(const phrase of ['Under review','in progress','in Gazebo','simulated UAV','team-built mobile manipulator'])if(!home.includes(phrase))errors.push(`Homepage missing qualifier: ${phrase}`);
+for(const phrase of ['Under review','in Gazebo','simulated UAV','team-built mobile manipulator'])if(!home.includes(phrase))errors.push(`Homepage missing qualifier: ${phrase}`);
+for(const project of currentWorkProjects){
+ const href=`./projects/${project.slug}/`;
+ if(!home.includes(`href="${href}"`))errors.push(`Homepage Current Work missing link to ${href}`);
+ if(!home.includes(`>${project.title}</a>`))errors.push(`Homepage Current Work title does not match ${project.slug} canonical title`);
+ const detailPath=join(root,'projects',project.slug,'index.html');
+ const detail=await readFile(detailPath,'utf8');
+ if(!detail.includes(`<title>${project.title} | Yihuan Huang</title>`))errors.push(`${detailPath}: browser title does not match canonical project title`);
+ if(!detail.includes(`<h1>${project.title}</h1>`))errors.push(`${detailPath}: H1 does not match canonical project title`);
+ if(!detail.includes(`name="description" content="${project.summary.replace(/"/g,'&quot;')}"`))errors.push(`${detailPath}: description does not match canonical summary`);
+}
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}else console.log(`PASS: ${pages.length} pages, ${checked} local resources/anchors, metadata, image labels and research qualifiers.`);

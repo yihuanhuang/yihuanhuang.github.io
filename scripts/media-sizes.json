@@ -446,5 +446,25 @@
   "assets/homepage-loops/nomad-v2-poster.jpg": [
     480,
     480
-  ]
+  ],
+  "assets/vla/block-validation.svg": [800, 300],
+  "assets/vla/bottle-validation.svg": [800, 320],
+  "assets/vla/gripper-candidates.svg": [800, 330],
+  "assets/vla/thumbnail.jpg": [480, 270],
+  "assets/vla/case-0036-third-view.mp4": [1280, 720],
+  "assets/vla/case-0036-third-view-poster.jpg": [1280, 720],
+  "assets/vla/case-0036-left-eye.mp4": [640, 360],
+  "assets/vla/case-0036-left-eye-poster.jpg": [640, 360],
+  "assets/vla/case-0039-third-view.mp4": [1280, 720],
+  "assets/vla/case-0039-third-view-poster.jpg": [1280, 720],
+  "assets/vla/case-0039-left-eye.mp4": [640, 360],
+  "assets/vla/case-0039-left-eye-poster.jpg": [640, 360],
+  "assets/vla/case-0045-third-view.mp4": [1280, 720],
+  "assets/vla/case-0045-third-view-poster.jpg": [1280, 720],
+  "assets/vla/case-0045-left-eye.mp4": [640, 360],
+  "assets/vla/case-0045-left-eye-poster.jpg": [640, 360],
+  "assets/vla/case-0046-third-view.mp4": [1280, 720],
+  "assets/vla/case-0046-third-view-poster.jpg": [1280, 720],
+  "assets/vla/case-0046-left-eye.mp4": [640, 360],
+  "assets/vla/case-0046-left-eye-poster.jpg": [640, 360]
 }

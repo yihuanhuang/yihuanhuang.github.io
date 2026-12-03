@@ -2,7 +2,7 @@ import { mkdir, writeFile, cp, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { join, dirname, resolve, relative } from 'node:path';
-import { projects, competitionProjects } from '../content/projects.mjs';
+import { projects, currentWorkProjects, competitionProjects } from '../content/projects.mjs';
 import { homeSummaries } from '../content/home-summaries.mjs';
 import { lateSwarmBody } from '../content/late-swarm-page.mjs';
 import { uavSwarmBody } from '../content/uav-swarm-page.mjs';
@@ -13,6 +13,7 @@ import { courseProjects } from '../content/course-projects.mjs';
 import { mobileManipulatorBody } from '../content/mobile-manipulator-page.mjs';
 import { stirlingEngineBody } from '../content/stirling-engine-page.mjs';
 import { ecgBody } from '../content/ecg-page.mjs';
+import { vlaBody } from '../content/vla-page.mjs';
 
 // Adapted from https://github.com/jonbarron/jonbarron.github.io
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -30,7 +31,7 @@ function shell({ title, description, body, prefix = './', homePage = false }) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${escape(description)}"><meta name="author" content="Yihuan Huang"><meta name="robots" content="index,follow"><title>${escape(title)}</title><link rel="stylesheet" href="${prefix}template.css"><link rel="stylesheet" href="${prefix}styles.css?v=${styleVersion}"><script defer src="https://cloud.umami.is/script.js" data-website-id="7b00dcc5-ab86-433a-92e3-5c3e9c09ac45" data-domains="yihuanhuang.github.io"></script><script defer src="${prefix}analytics.js?v=${analyticsVersion}"></script></head>
 <body class="${homePage ? 'homepage' : 'project-page'}"><a class="skip-link" href="#main">Skip to content</a><main id="main"><table class="page-table" role="presentation"><tbody><tr><td class="page-cell">
 ${body}${returnLink}
-<footer><a href="${prefix}">Yihuan Huang</a> · Updated Oct 2026<br>Template adapted from <a href="https://jonbarron.info/">Jon Barron</a>.<br>This site uses <a href="https://umami.is/">Umami</a> for cookie-free analytics of approximate location, pages visited, and foreground time. Raw IP addresses are not stored in analytics records.</footer>
+<footer><a href="${prefix}">Yihuan Huang</a> · Updated Dec 2026<br>Template adapted from <a href="https://jonbarron.info/">Jon Barron</a>.<br>This site uses <a href="https://umami.is/">Umami</a> for cookie-free analytics of approximate location, pages visited, and foreground time. Raw IP addresses are not stored in analytics records.</footer>
 </td></tr></tbody></table></main>${homePage ? '<script src="./thumbnail-loops.js" defer></script>' : ''}</body></html>`;
 }
 
@@ -51,7 +52,7 @@ function home() {
 <p>I am interested in <strong>robot learning and generalizable manipulation</strong>, particularly vision-language-action policies. My previous work spans language-guided UAV coordination, visual state estimation, and feedback control on physical robots. I was a visiting research student at the WINDY Lab, Westlake University, advised by Prof. Shiyu Zhao.</p>
 <p>I am seeking a master’s program in robotics in the United States for Fall 2027.</p>
 <p class="contact-links"><a href="mailto:20233692@stu.cqu.edu.cn">Email</a> &nbsp;/&nbsp; <a href="./files/yihuan-huang-cv.pdf">CV</a> &nbsp;/&nbsp; <a href="https://github.com/yihuanhuang">GitHub</a></p></div></header>
-<section id="current-work"><h2>Current Work</h2><p class="entry-meta">Progress update · Oct 2026</p><p>In Assoc. Prof. Can Pu’s lab, I have reproduced, fine-tuned, and deployed <strong>π0.5</strong> using the lab’s existing workflow and semi-humanoid robot. The deployed policy picks the block color specified in an instruction and places it into a box; further evaluation is in progress.</p></section>
+<section id="current-work"><h2>Current Work</h2><div class="research-with-image"><a class="research-thumbnail" href="./projects/vla/"><img src="./assets/vla/thumbnail.jpg" alt="${escape(currentWorkProjects[0].imageAlt)}" loading="lazy"></a><div><h3 class="papertitle"><a href="./projects/vla/">${escape(currentWorkProjects[0].title)}</a></h3><div class="entry-meta">${escape(currentWorkProjects[0].organization)} · ${escape(currentWorkProjects[0].period)}</div><p class="home-summary">${escape(homeSummaries.vla)}</p><div class="entry-links"><a href="./projects/vla/">webpage</a> | <a href="./projects/vla/#demo">video</a></div></div></div></section>
 <section id="research"><h2>Research</h2><table class="research-table" role="presentation"><tbody>${projects.map(projectRow).join('')}</tbody></table></section>
 <section id="competitions"><h2>Robotics Competitions & Leadership</h2>
 <div class="research-with-image"><a class="research-thumbnail" href="./projects/vex-robotics/"><img src="./assets/vex/worlds-team.jpg" alt="Chongqing University team with their robots at the VEX World Championship." loading="lazy"></a><div>
@@ -75,7 +76,8 @@ const projectRenderers = {
  'end-effector-stabilization': westlakeBody,
  'nomad-navigation': nomadBody,
  'uav-swarm-control': uavSwarmBody,
- 'late-swarm': lateSwarmBody
+ 'late-swarm': lateSwarmBody,
+ 'vla': vlaBody
 };
 function detail(p) {
  const render = projectRenderers[p.slug];
@@ -99,7 +101,7 @@ function preparePage(html, target) {
   'assets/late-swarm/framework.png', 'assets/late-swarm/commitment-results.png', 'assets/late-swarm/motion-style-results.png',
   'assets/late-swarm/compositional-mission.png', 'assets/late-swarm/state-dependent-realization.png',
   'assets/westlake/mount-validation.png', 'assets/westlake/horizontal-error.png', 'assets/nomad/preprocessing-evaluation.png',
-  'assets/nomad/deployment-pipeline.png', 'assets/course/stirling-engine/model-comparison.png',
+  'assets/nomad/deployment-pipeline.png', 'assets/vla/block-validation.svg', 'assets/vla/bottle-validation.svg', 'assets/vla/gripper-candidates.svg', 'assets/course/stirling-engine/model-comparison.png',
   'assets/course/stirling-engine/cosimulation-en.png'
  ]);
  const sizeFor = src => {
@@ -128,8 +130,8 @@ function preparePage(html, target) {
 await mkdir(out,{recursive:true});
 await cp(join(root,'public'),out,{recursive:true});
 await writeFile(join(out,'index.html'),preparePage(home(),join(out,'index.html')));
-for(const project of [...projects,...competitionProjects,...courseProjects]){const target=join(out,'projects',project.slug,'index.html');await mkdir(dirname(target),{recursive:true});await writeFile(target,preparePage(detail(project),target));}
+for(const project of [...projects,...currentWorkProjects,...competitionProjects,...courseProjects]){const target=join(out,'projects',project.slug,'index.html');await mkdir(dirname(target),{recursive:true});await writeFile(target,preparePage(detail(project),target));}
 await writeFile(join(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: https://yihuanhuang.github.io/sitemap.xml\n');
 await writeFile(join(out,'.nojekyll'),'');
-await writeFile(join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['',...[...projects,...competitionProjects,...courseProjects].map(p=>'projects/'+p.slug+'/')].map(path=>`<url><loc>https://yihuanhuang.github.io/${path}</loc></url>`).join('')}</urlset>`);
+await writeFile(join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['',...[...projects,...currentWorkProjects,...competitionProjects,...courseProjects].map(p=>'projects/'+p.slug+'/')].map(path=>`<url><loc>https://yihuanhuang.github.io/${path}</loc></url>`).join('')}</urlset>`);
 console.log(`Built homepage, ${projects.length} research pages, ${competitionProjects.length} competition page and ${courseProjects.length} course-project pages using the Jon Barron template.`);
