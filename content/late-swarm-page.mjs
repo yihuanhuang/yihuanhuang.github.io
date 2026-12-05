@@ -53,6 +53,24 @@ ${figure('motion-style-results.png','Six-panel comparison of Normal and Aggressi
 <tr><th scope="row">Feasible explicit: 4.00 s</th><td>4.00</td><td>4.00</td><td>4.00</td></tr>
 <tr><th scope="row">Automatic</th><td>3.750</td><td>3.317</td><td>3.173</td></tr></tbody></table>
 <p>For these timing cases, the reference-feasible lower bound was 2.884 s. In the independent authority evaluation, <strong>all 60 registered attempts across four test families</strong> satisfied the applicable parameter-authority rules, with zero unauthorized overrides. The hard-risk threshold remained 1.50 m across the tested styles. These authority checks complement the paired tracking comparison and the separate end-to-end mission campaign.</p>
+<h3 id="risk-table">Where planning and feedback reduce risk</h3>
+<p>The safety evaluation compared planning and feedback in 74 complete four-condition blocks across three risk families. The earlier commitment-timing evaluation used 60 paired state units. Exposure is reported in pair-seconds.</p>
+${figure('late-safety-factorial.webp','Grouped bars compare four configurations across three risk families. Planning brings exposure to zero in predictable cases, feedback reduces it in residual cases, and the combined configuration records the lowest exposure and event share in mixed cases.','Hard-risk exposure (a, pair-seconds) and the share of complete blocks with at least one hard-risk event (b) across planning (P) and feedback (F) configurations. Each block runs all four conditions. The sample sizes shown are the counts of complete blocks in each risk family.')}
+<table class="result-table"><caption>Hard-risk exposure by family and condition</caption><thead><tr><th scope="col">Risk family</th><th scope="col">N</th><th scope="col">Planning</th><th scope="col">Feedback</th><th scope="col">Hard-risk exposure (pair-s)</th><th scope="col">Min. separation (m)</th><th scope="col">Any-risk blocks (%)</th><th scope="col">Predicted conflicts</th></tr></thead><tbody>
+<tr><th scope="row">Predictable</th><td>23</td><td>off</td><td>off</td><td>1.738</td><td>0.228</td><td>100%</td><td>2.0</td></tr>
+<tr><th scope="row">Predictable</th><td>23</td><td>off</td><td>on</td><td>1.624</td><td>0.250</td><td>100%</td><td>2.0</td></tr>
+<tr><th scope="row">Predictable</th><td>23</td><td>on</td><td>off</td><td>0.000</td><td>2.068</td><td>0%</td><td>0.0</td></tr>
+<tr><th scope="row">Predictable</th><td>23</td><td>on</td><td>on</td><td>0.000</td><td>2.068</td><td>0%</td><td>0.0</td></tr>
+<tr><th scope="row">Residual</th><td>26</td><td>off</td><td>off</td><td>1.661</td><td>1.400</td><td>100%</td><td>0.0</td></tr>
+<tr><th scope="row">Residual</th><td>26</td><td>off</td><td>on</td><td>0.305</td><td>1.468</td><td>57.7%</td><td>0.0</td></tr>
+<tr><th scope="row">Residual</th><td>26</td><td>on</td><td>off</td><td>1.488</td><td>1.428</td><td>88.5%</td><td>0.0</td></tr>
+<tr><th scope="row">Residual</th><td>26</td><td>on</td><td>on</td><td>0.389</td><td>1.459</td><td>61.5%</td><td>0.0</td></tr>
+<tr><th scope="row">Mixed</th><td>25</td><td>off</td><td>off</td><td>3.242</td><td>0.525</td><td>100%</td><td>2.0</td></tr>
+<tr><th scope="row">Mixed</th><td>25</td><td>off</td><td>on</td><td>1.880</td><td>0.624</td><td>100%</td><td>2.0</td></tr>
+<tr><th scope="row">Mixed</th><td>25</td><td>on</td><td>off</td><td>1.369</td><td>1.420</td><td>88.0%</td><td>0.0</td></tr>
+<tr><th scope="row">Mixed</th><td>25</td><td>on</td><td>on</td><td>0.330</td><td>1.462</td><td>52.0%</td><td>0.0</td></tr>
+</tbody></table>
+<p class="table-note">Across the four configurations, planning brings exposure to zero in predictable cases, feedback reduces exposure in residual cases, and the combined configuration produces the lowest exposure and event share in mixed cases. N counts complete four-condition blocks; every block runs all four conditions. “Min. separation” is the mean realized minimum separation. “Any-risk blocks” gives the percentage of complete blocks with at least one hard-risk event. “Predicted conflicts” gives the mean number of predicted hard conflicts.</p>
 <h3>End-to-end Gazebo missions</h3>
 <p>A separate campaign covered simple, under-specified, and compositional missions at 8, 12, and 16 UAVs.</p>
 <ul><li><strong>60/60</strong> prospectively feasible attempts met the completion criterion.</li><li><strong>0.085 m</strong> overall mean tracking RMSE.</li><li><strong>Minimum separation above 1.5 m</strong> in every execution of this campaign.</li></ul>

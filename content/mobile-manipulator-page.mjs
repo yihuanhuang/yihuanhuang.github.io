@@ -13,12 +13,20 @@ ${sectionLinks([['demo','Demo'],['results','Results'],['implementation','Impleme
 </section>
 <section id="implementation"><h2>Two decisions that connected perception to motion</h2>
 <h3>Recognize the route through its line geometry</h3>
-<p>The controller used corner counts to identify delivery stations. I helped move corner recognition from obstacle-distance cues to the geometry of the visible line, refining slope conditions and tuning line-following PID control. A time guard distinguished a new corner from repeated observations of the same event.</p>
+<p>The controller used corner counts to identify delivery stations. Our first version used an ultrasonic distance cue, but it could misread a nearby object as a corner. I helped move corner recognition to the geometry of the visible line: the camera found the black-line regions, and I compared their slopes to detect a turn. A time guard distinguished a new corner from repeated observations of the same event, and a corner counter advanced the delivery state.</p>
+<p>The line follower ran two PID loops, one for lateral error and one for heading, and chose the next motion state from the corner count. The OpenMV sent a compact serial frame to the Arduino: <code>&gt;%1d%04d%04d%04d%04d&lt;</code>, carrying the servo mode and four wheel-speed commands. This kept vision and task logic on the upper controller while the Arduino handled motor and servo timing.</p>
 ${fig('robot-course.jpg','The physical robot beside a colored-block station on the black-line course.','Line geometry supplied the route events used to navigate between task stations.','course-portrait')}
 <h3>Separate character selection from calibrated execution</h3>
 <p>The last block color selected a writing routine after three delivery cycles. At the writing surface, the base established its stopping distance before the arm executed the selected sequence. This kept task selection, character geometry, and actuator calibration as distinct implementation steps.</p>
 <p>I used the kinematics tools to relate Cartesian points to arm configurations, then implemented stored joint-angle sequences with transition states between strokes. Joint reference offsets and direction-dependent servo corrections translated those configurations into commands for the physical arm.</p>
+<table class="result-table"><caption>Saved color state selects the writing routine</caption><thead><tr><th scope="col">Last block color</th><th scope="col">Character</th><th scope="col">Stroke structure</th></tr></thead><tbody>
+<tr><th scope="row">Green</th><td>二</td><td>Two horizontal strokes</td></tr>
+<tr><th scope="row">Red</th><td>十</td><td>One horizontal and one vertical stroke</td></tr>
+<tr><th scope="row">Blue</th><td>T</td><td>One horizontal top and one vertical stem</td></tr>
+</tbody></table>
+<p class="table-note">The color is recorded during pickup; the character is chosen only after the third delivery cycle, so task state and arm motion stay separate.</p>
 ${fig('kinematic-sketch-en.png','Coordinate frames along the arm and at its writing tool.','Arm and tool coordinate frames used to connect writing geometry with joint motion.','figure-medium')}
+${fig('writing-sequences.png','Stored wrist angle across the executed waypoints for the two-stroke character, T, and the cross.','Programmed wrist-angle targets at each waypoint for the two-stroke character, T, and the cross.')}
 </section>
 <section id="results"><h2>Working task logic and physical writing</h2>
 <ul><li><strong>Three writing routines</strong> connect the robot’s saved color state to the selected character.</li><li><strong>Visual corner recognition</strong> links route geometry to station selection.</li><li><strong>Calibrated arm and base commands</strong> bring the selected writing sequence onto the team’s physical platform.</li></ul>

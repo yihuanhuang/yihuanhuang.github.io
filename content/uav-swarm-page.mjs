@@ -18,6 +18,13 @@ ${researchMetadata(project)}
 <section id="reproduction"><h2>Starting from two reproductions</h2>
 <p>I began with single-UAV trajectory generation and tracking, then reproduced Pan’s potential-field approach and Wang’s distributed formation controller separately. The useful question became how to combine obstacle avoidance with timely formation response over a sparse communication graph.</p>
 <p>Pan’s IAPF and rotating escape forces supplied obstacle avoidance <a href="#ref-pan">[1]</a>; Wang’s distributed acceleration estimator and bounded position/velocity feedback supplied formation tracking <a href="#ref-wang">[2]</a>. I reproduced both methods and integrated them around a goal-driven leader.</p>
+<table class="result-table"><caption>Vehicle counts and communication graphs by stage</caption><thead><tr><th scope="col">Stage</th><th scope="col">Environment</th><th scope="col">Vehicles and graph</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><th scope="row">Pan reproduction</th><td>Simulink</td><td>1 leader + 5 followers (6 total), V-shaped graph</td><td>IAPF, rotating escape, damping and limits</td></tr>
+<tr><th scope="row">Wang reproduction</th><td>Simulink</td><td>Directed communication graph</td><td>Distributed finite-time estimator and double-tanh consensus</td></tr>
+<tr><th scope="row">Fusion study</th><td>Simulink</td><td>1 leader + 4 followers; leader pinned only to follower 1; edges 1–2, 2–3, 2–4</td><td>Recorded 80 s formation recovery after avoidance</td></tr>
+<tr><th scope="row">ROS 2 / PX4</th><td>Gazebo SITL</td><td>4 vehicles; edges leader→2, leader→3, 2→4</td><td>Per-vehicle execution and shared world frame</td></tr>
+</tbody></table>
+<p class="table-note">The stages use different vehicle counts and graphs. A result from one stage is reported only with its corresponding setup.</p>
 </section>
 <section id="fusion"><h2>From separate methods to one controller</h2>
 <h3>1. Estimate leader motion through neighbors</h3>
@@ -26,6 +33,14 @@ ${researchMetadata(project)}
 <p>A follower’s formation slot moves with the leader. I separated navigation and protection: the leader uses goal attraction and obstacle avoidance, while followers use local obstacle repulsion without that goal-distance attenuation, combined with formation feedback.</p>
 <h3>3. Making the combined signals executable</h3>
 <p>A nonzero estimator boundary layer reduces chattering, and body-axis thrust projection connects virtual force to the quadrotor dynamics. I joined these components at the command interface before transferring the controller to ROS 2.</p>
+<p>Integration exposed four interface problems that neither paper addresses on its own:</p>
+<ul>
+<li><strong>Repulsion near a formation slot.</strong> Pan’s repulsion is multiplied by goal distance to solve the goal-nonreachable problem. For a follower whose goal is a nearby slot, that factor suppresses the repulsion it needs, so I removed the distance penalty from the follower term and kept a local repulsion.</li>
+<li><strong>Feedforward versus spring authority.</strong> Wang’s acceleration feedforward assumes the leader maneuver is compatible with the formation spring. In a hard turn the estimate can exceed what the bounded spring can recover, so I kept the feedforward below the spring authority.</li>
+<li><strong>Downward thrust requests.</strong> A virtual force can ask for downward thrust that a quadrotor cannot produce. I projected the desired thrust onto the current body z-axis and released it only as the vehicle tilted.</li>
+<li><strong>Estimator chattering.</strong> The theoretical boundary layer approaches zero, which amplifies numerical noise in a fixed-step solver. I added a small floor to keep the feedforward smooth.</li>
+</ul>
+
 ${figure('simulink-model.png', 'Simulink model connecting leader and follower controllers, distributed estimator, attitude mapping, and quadrotor dynamics.', 'Implemented Simulink model. The leader controller and follower controller produce virtual forces; the estimator supplies acceleration feedforward; attitude extraction maps these commands into the quadrotor dynamics.')}
 </section>
 
@@ -49,6 +64,9 @@ ${figure('deadlock-comparison.png', 'Leader trajectories with and without rotati
 <ul><li><strong>Formation recovery after obstacle avoidance.</strong> In the recorded 80 s Simulink experiment, one leader and four followers navigated around spherical obstacles, and follower slot errors settled back near zero after the avoidance maneuvers. The run demonstrates how acceleration feedforward, formation feedback, and local repulsion work together to restore the desired formation.</li>
 <li><strong>Successful escape from the collinear wall trap.</strong> In the Gazebo comparison, the rotating escape force with direction locking enabled the leader to bypass the wall and finish about 0.4 m from the goal. The baseline remained in front of the wall. This experiment supports maintaining a consistent escape direction during the maneuver.</li>
 </ul>
+<h3>Disturbance compensation under wind</h3>
+<p>I also recorded a PD versus PD + LESO (LADRC) ablation in Gazebo SITL. In the wind phase, the LADRC run reached 1.4 m maximum and 0.8 m RMSE cross-track error, while the PD baseline reached 68.2 m and 40.6 m. Before wind onset, the maximum cross-track errors were 17.7 m for the PD baseline and 8.6 m for the LADRC run.</p>
+${figure('ladrc-ablation.png','Two panels showing the PD baseline diverging during the wind phase while the LADRC trajectory stays near the goal.','Recorded X–Y trajectories and cross-track error across the two Gazebo runs with PD and PD + LESO (LADRC).')}
 <p>These experiments demonstrate the implemented path from separate paper reproductions to a working formation-and-avoidance pipeline in Simulink and ROS 2/PX4 simulation. The central outcome is the integration of neighbor-based acceleration estimation, bounded formation feedback, role-specific obstacle avoidance, and disturbance-compensated flight control.</p></section>
 
 <section id="resources"><h2>Code and references</h2>

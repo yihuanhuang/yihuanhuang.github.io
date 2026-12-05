@@ -22,6 +22,7 @@ ${video('tita-onboard','Camera view · policy output','Camera observations and s
 
 <section id="visual-adaptation"><h2>1. Adapting visual inputs to a new robot</h2>
 <p>Camera placement changes which floor, doorway, and obstacle cues reach the pretrained policy. I compared resize strategies to retain useful scene coverage on the target platform.</p>
+<p>I matched the deployment configuration to the checkpoint’s tensor shapes. The input layer took 12 channels, corresponding to the current RGB frame and three history frames. The weight shapes confirmed a 256-dimensional visual embedding. Each output sequence contained eight two-dimensional waypoints. These checks caught configuration mismatches before deployment on TITA.</p>
 <p>The five-scene offline comparison evaluated square-input <strong>squash resizing against center cropping</strong>. Squash resizing improved trajectory-success estimates by <strong>13.0–16.3 percentage points</strong>. Separately, my public visual-test pipeline removes the top 10% and resizes the remaining scene to 85 × 64.</p>
 ${figure('visual-input-adaptation.png','A real corridor photograph with its top 10% marked for removal, alongside an enlarged 85 by 64 preprocessing result.','Preprocessing illustrated on a real project photograph: remove the top 10%, then resize to 85 × 64. The low-resolution result is enlarged for inspection.')}
 ${figure('preprocessing-evaluation.png','Center-crop and squash-resize offline success estimates across five scenes; squash resizing is higher in each retained comparison.','Offline preprocessing evaluation. Squash-resize and center-crop values across five scenes. <a href="'+asset+'preprocessing-evaluation.csv">Chart data</a>.')}
@@ -49,7 +50,22 @@ ${figure('physical-trial-stills.jpg','Three real photographs of TITA from the sa
 </section>
 
 <section id="evaluation"><h2>Offline evaluation</h2>
-<p>Offline trajectory feasibility and obstacle-clearance tests covered seven indoor scene types.</p>
+<p>Offline trajectory feasibility and obstacle-clearance tests covered seven indoor scene types. The evaluation used the same policy interface as the deployment experiments. The distance-prediction head reached <strong>R² = 0.847 and a mean absolute error of 1.03 temporal steps</strong> on the reported test set.</p>
+<table class="result-table"><caption>Policy interface used in the recorded evaluation</caption><tbody>
+<tr><th scope="row">Observation history</th><td>Four RGB frames (three history plus current), 12 channels</td></tr>
+<tr><th scope="row">Visual embedding</th><td>256-dimensional embedding; U-Net channels 64 / 128 / 256</td></tr>
+<tr><th scope="row">Waypoint output</th><td>Eight two-dimensional waypoints forming one action sequence; 10 denoising steps</td></tr>
+</tbody></table>
+<h3>Error growth over the prediction horizon</h3>
+<p>The report groups waypoint errors by predicted temporal distance. Longer horizons give the robot a direction of travel. Each new observation updates the near-term waypoints as the robot moves.</p>
+${figure('nomad-waypoint-horizon.webp','Two panels: forward and lateral waypoint error rise with predicted temporal distance, and angular error rises from 3.2 to 14.3 degrees.','Test-set waypoint error across four prediction horizons. Panel (a) shows forward and lateral position errors. Panel (b) shows angular error for the same bins. Values come from Figure 6.6 of the project report.')}
+<table class="result-table"><caption>Waypoint error by prediction horizon</caption><thead><tr><th scope="col">Horizon (steps)</th><th scope="col">Forward error (m)</th><th scope="col">Lateral error (m)</th><th scope="col">Angular error (°)</th></tr></thead><tbody>
+<tr><th scope="row">0–5</th><td>0.12</td><td>0.08</td><td>3.2</td></tr>
+<tr><th scope="row">5–10</th><td>0.28</td><td>0.19</td><td>5.8</td></tr>
+<tr><th scope="row">10–15</th><td>0.51</td><td>0.34</td><td>9.5</td></tr>
+<tr><th scope="row">15–20</th><td>0.89</td><td>0.56</td><td>14.3</td></tr>
+</tbody></table>
+<p class="table-note">Forward and lateral error use metres, and angular error uses degrees.</p>
 <h3>Scene coverage</h3>
 ${figure('scene-evaluation.png','Reported offline trajectory success by scene: straight corridor 92.3%, gentle turn 87.5%, obstacle bypass 81.0%, sharp turn 75.0%, left T-junction 85.7%, right T-junction 82.1%, open space 88.9%.','Offline trajectory-success estimates average 84.6% across seven scenes; success is defined by predicted trajectory feasibility and obstacle clearance. <a href="'+asset+'scene-evaluation.csv">Chart data</a>.')}
 

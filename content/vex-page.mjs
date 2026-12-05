@@ -39,6 +39,14 @@ ${figure('official-high-stakes-field.jpg','Official High Stakes game-field overv
 <p>I worked on motion control with this physical constraint in mind. I explored a position–velocity cascade in MATLAB: the outer position loop produces a velocity demand, and the inner loop controls how the robot follows it. In the robot programs, drive-output limits also varied with the motion segment and remaining distance, with lower output near the endpoint.</p>
 <p>This connected the control choices to the whole task: acceleration and braking had to preserve chassis stability and useful odometry while still moving efficiently. My <a href="../../files/vex-motion-control-notes.pdf">motion-control notes</a> include the cascaded-control study and simulation figures.</p>
 ${figure('field-side.jpg','Teams and their robots beside a VEX competition field, with the match displayed overhead.','Field-side preparation: control routines had to fit the robot, the driver’s workflow, and the match strategy.','figure-medium')}
+<h3>Making the drive loop predictable</h3>
+<p>A lighter chassis made controlled acceleration more important. The control group bounded acceleration with a trapezoidal velocity profile, clamped the integral term during stalls, and added acceleration feedforward to anticipate commanded speed changes.</p>
+<table class="result-table"><caption>How each drive-control change addresses a motion problem</caption><thead><tr><th scope="col">Change</th><th scope="col">Why it was needed</th><th scope="col">Mechanism</th></tr></thead><tbody>
+<tr><th scope="row">Trapezoidal velocity profile</th><td>The original position loop could demand abrupt speed changes and unsettle the chassis</td><td>Divides a move into bounded acceleration, constant-speed, and deceleration phases</td></tr>
+<tr><th scope="row">Acceleration feedforward</th><td>Pure feedback responded only after a position error appeared</td><td>Adds the commanded acceleration directly to the loop so the motors act earlier</td></tr>
+<tr><th scope="row">Integral clamp (anti-windup)</th><td>Integral accumulation during a blocked wheel distorted the next command</td><td>Limits the accumulated term during a stall and reduces overshoot during recovery</td></tr>
+</tbody></table>
+<p class="table-note">The team compared these drive-control choices in Simulink.</p>
 </section>
 
 <section id="demo"><h2>On the competition field</h2>
