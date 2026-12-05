@@ -447,9 +447,20 @@
     480,
     480
   ],
+  "assets/homepage-loops/vla-v1.mp4": [
+    480,
+    270
+  ],
+  "assets/homepage-loops/vla-v1-poster.jpg": [
+    480,
+    270
+  ],
   "assets/vla/fig03-expanded-validation.png": [4251, 1629],
   "assets/vla/fig-training-rmse-18000.png": [4241, 1781],
   "assets/vla/fig-gripper-comparison.png": [4204, 2362],
+  "assets/vla/fig018-1-state-layers.svg": [684.43, 273.83],
+  "assets/vla/fig018-3-amplitude-timing.svg": [713.36, 273.83],
+  "assets/vla/fig027-video-evidence.svg": [672.76, 491.34],
   "assets/vla/thumbnail.jpg": [480, 270],
   "assets/vla/case-0036-composite.mp4": [1440, 1080],
   "assets/vla/case-0036-composite-poster.jpg": [1440, 1080],
