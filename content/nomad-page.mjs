@@ -1,7 +1,7 @@
 import { researchMetadata } from './projects.mjs';
 const asset = '../../assets/nomad/';
 const code = 'https://github.com/yihuanhuang/NoMaD';
-const figure = (file, alt, caption, cls='') => `<figure class="research-figure ${cls}"><a href="${asset}${file}"><img src="${asset}${file}" alt="${alt}" loading="lazy"></a><figcaption>${caption}</figcaption></figure>`;
+const figure = (file, alt, caption, cls='') => `<figure class="research-figure ${cls}"><div class="figure-scroll"${cls.includes('figure-complex') ? ' tabindex="0" role="region" aria-label="Figure; scroll horizontally to view the full chart"' : ''}><a href="${asset}${file}"><img src="${asset}${file}" alt="${alt}" loading="lazy"></a></div><figcaption>${caption}</figcaption></figure>`;
 const video = (file, label, caption, cls='') => `<figure class="research-figure ${cls}"><h3>${label}</h3><video controls playsinline preload="none" poster="${asset}${file}-poster.jpg" aria-label="${label}"><source src="${asset}${file}.mp4" type="video/mp4">Your browser does not support embedded video. <a href="${asset}${file}.mp4">Download video</a>.</video><figcaption>${caption}</figcaption></figure>`;
 
 export function nomadBody(project) {
@@ -24,29 +24,29 @@ ${video('tita-onboard','Camera view · policy output','Camera observations and s
 <p>Camera placement changes which floor, doorway, and obstacle cues reach the pretrained policy. I compared resize strategies to retain useful scene coverage on the target platform.</p>
 <p>I matched the deployment configuration to the checkpoint’s tensor shapes. The input layer took 12 channels, corresponding to the current RGB frame and three history frames. The weight shapes confirmed a 256-dimensional visual embedding. Each output sequence contained eight two-dimensional waypoints. These checks caught configuration mismatches before deployment on TITA.</p>
 <p>The five-scene offline comparison evaluated square-input <strong>squash resizing against center cropping</strong>. Squash resizing improved trajectory-success estimates by <strong>13.0–16.3 percentage points</strong>. Separately, my public visual-test pipeline removes the top 10% and resizes the remaining scene to 85 × 64.</p>
-${figure('visual-input-adaptation.png','A real corridor photograph with its top 10% marked for removal, alongside an enlarged 85 by 64 preprocessing result.','Preprocessing illustrated on a real project photograph: remove the top 10%, then resize to 85 × 64. The low-resolution result is enlarged for inspection.')}
-${figure('preprocessing-evaluation.png','Center-crop and squash-resize offline success estimates across five scenes; squash resizing is higher in each retained comparison.','Offline preprocessing evaluation. Squash-resize and center-crop values across five scenes. <a href="'+asset+'preprocessing-evaluation.csv">Chart data</a>.')}
+${figure('visual-input-adaptation.png','A real corridor photograph with its top 10% marked for removal, alongside an enlarged 85 by 64 preprocessing result.','Preprocessing illustrated on a real project photograph: remove the top 10%, then resize to 85 × 64. The low-resolution result is enlarged for inspection.','figure-small')}
+${figure('preprocessing-evaluation.webp','Center-crop and squash-resize offline success estimates across five scenes; squash resizing is higher in each retained comparison.','Offline preprocessing evaluation. Squash-resize and center-crop values across five scenes. <a href="'+asset+'preprocessing-evaluation.csv">Chart data</a>.','figure-small figure-complex read-400')}
 </section>
 
 <section id="goal-tests"><h2>2. Making inference interactive</h2>
 <p>I separated goal selection from observation input in my inference workflow, so a new goal image can be supplied independently of the current scene. A rolling four-frame queue supports continuous video inference. The goal image changes the policy’s conditioning while the observation history continues to update.</p>
 <p>At the same corridor junction, I tested different goal images. Each visualization pairs the observation and predicted trajectories on the left with the selected goal on the right. Switching the goal changes the predicted direction from a left turn to forward motion.</p>
-${figure('goal-left.jpg','Current corridor observation with left-turn trajectory predictions, paired with a door goal image.','Goal A: the door. Predicted waypoints turn left toward the selected visual destination.')}
-${figure('goal-straight.jpg','The same corridor observation with forward trajectory predictions, paired with a corridor goal image.','Goal B: the corridor ahead. Changing the visual goal produces a forward trajectory in the same observation scene.')}
+${figure('goal-left.jpg','Current corridor observation with left-turn trajectory predictions, paired with a door goal image.','Goal A: the door. Predicted waypoints turn left toward the selected visual destination.','figure-small')}
+${figure('goal-straight.jpg','The same corridor observation with forward trajectory predictions, paired with a corridor goal image.','Goal B: the corridor ahead. Changing the visual goal produces a forward trajectory in the same observation scene.','figure-small')}
 <p>These are offline image-goal tests. They make the conditioning behavior visible before connecting the policy output to robot commands.</p>
 ${video('exploration-offline','Recorded video · exploration mode','Offline inference on a recorded camera sequence, with the goal masked. Colored curves show independently sampled waypoint trajectories as the scene changes.','figure-medium')}
 </section>
 
 <section id="deployment"><h2>3. Closing the loop on TITA</h2>
 <p>I connected the adapted visual pipeline to live camera input and robot motion. Action increments are denormalized and accumulated into local waypoints; a waypoint-to-velocity controller produces forward and angular commands for the TITA locomotion interface. The resulting motion changes the next observation and closes the loop.</p>
-${figure('deployment-pipeline.png','A deployment diagram with a real TITA photograph, visual adaptation, rolling observation context, independent goal switching, pretrained NoMaD inference, and a velocity-command return path.','My adaptation and integration modules are shown in blue; the pretrained NoMaD policy is shown in gray. Real hardware and scene images connect the implementation to the physical setup. The return path carries velocity commands back to TITA.')}
+${figure('deployment-pipeline.png','A deployment diagram with a real TITA photograph, visual adaptation, rolling observation context, independent goal switching, pretrained NoMaD inference, and a velocity-command return path.','My adaptation and integration modules are shown in blue; the pretrained NoMaD policy is shown in gray. Real hardware and scene images connect the implementation to the physical setup. The return path carries velocity commands back to TITA.','figure-medium figure-complex read-500')}
 <p>I separated the robot’s ROS 2 interfaces from GPU inference through a TCP bridge, allowing each environment to retain its working runtime while exchanging images and motion commands.</p>
 <table class="result-table"><caption>Deployment timing</caption><tbody>
 <tr><th scope="row">Warm inference</th><td>About 38 ms · RTX 5070 Laptop GPU · batch 1 · 10 DDPM steps</td></tr>
 <tr><th scope="row">Navigation update target</th><td>4 Hz, corresponding to a 250 ms update period</td></tr>
 </tbody></table>
 <p class="table-note">Model inference is measured after warm-up; the navigation period includes image transfer, waypoint processing, and command delivery.</p>
-${figure('physical-trial-stills.jpg','Three real photographs of TITA from the same physical trial at 8, 25 and 45 seconds.','Physical-test evidence: frames at 8 s, 25 s, and 45 s from the external recording above. They show the real platform during the indoor trial and preserve the recording’s time order.')}
+${figure('physical-trial-stills.jpg','Three real photographs of TITA from the same physical trial at 8, 25 and 45 seconds.','Physical-test evidence: frames at 8 s, 25 s, and 45 s from the external recording above. They show the real platform during the indoor trial and preserve the recording’s time order.','figure-wide')}
 </section>
 
 <section id="evaluation"><h2>Offline evaluation</h2>
@@ -58,7 +58,7 @@ ${figure('physical-trial-stills.jpg','Three real photographs of TITA from the sa
 </tbody></table>
 <h3>Error growth over the prediction horizon</h3>
 <p>The report groups waypoint errors by predicted temporal distance. Longer horizons give the robot a direction of travel. Each new observation updates the near-term waypoints as the robot moves.</p>
-${figure('nomad-waypoint-horizon.webp','Two panels: forward and lateral waypoint error rise with predicted temporal distance, and angular error rises from 3.2 to 14.3 degrees.','Test-set waypoint error across four prediction horizons. Panel (a) shows forward and lateral position errors. Panel (b) shows angular error for the same bins. Values come from Figure 6.6 of the project report.')}
+${figure('nomad-waypoint-horizon.webp','Two panels: forward and lateral waypoint error rise with predicted temporal distance, and angular error rises from 3.2 to 14.3 degrees.','Test-set waypoint error across four prediction horizons. Panel (a) shows forward and lateral position errors. Panel (b) shows angular error for the same bins. Values come from Figure 6.6 of the project report.','figure-complex read-600')}
 <table class="result-table"><caption>Waypoint error by prediction horizon</caption><thead><tr><th scope="col">Horizon (steps)</th><th scope="col">Forward error (m)</th><th scope="col">Lateral error (m)</th><th scope="col">Angular error (°)</th></tr></thead><tbody>
 <tr><th scope="row">0–5</th><td>0.12</td><td>0.08</td><td>3.2</td></tr>
 <tr><th scope="row">5–10</th><td>0.28</td><td>0.19</td><td>5.8</td></tr>
@@ -67,7 +67,7 @@ ${figure('nomad-waypoint-horizon.webp','Two panels: forward and lateral waypoint
 </tbody></table>
 <p class="table-note">Forward and lateral error use metres, and angular error uses degrees.</p>
 <h3>Scene coverage</h3>
-${figure('scene-evaluation.png','Reported offline trajectory success by scene: straight corridor 92.3%, gentle turn 87.5%, obstacle bypass 81.0%, sharp turn 75.0%, left T-junction 85.7%, right T-junction 82.1%, open space 88.9%.','Offline trajectory-success estimates average 84.6% across seven scenes; success is defined by predicted trajectory feasibility and obstacle clearance. <a href="'+asset+'scene-evaluation.csv">Chart data</a>.')}
+${figure('scene-evaluation.webp','Reported offline trajectory success by scene: straight corridor 92.3%, gentle turn 87.5%, obstacle bypass 81.0%, sharp turn 75.0%, left T-junction 85.7%, right T-junction 82.1%, open space 88.9%.','Offline trajectory-success estimates average 84.6% across seven scenes; success is defined by predicted trajectory feasibility and obstacle clearance. <a href="'+asset+'scene-evaluation.csv">Chart data</a>.','figure-small figure-complex read-400')}
 
 </section>
 

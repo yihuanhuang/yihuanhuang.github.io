@@ -2,7 +2,7 @@ import { researchMetadata } from './projects.mjs';
 const assets = '../../assets/uav-swarm-control/';
 const repo = 'https://github.com/yihuanhuang/Distributed-Multi-UAV-Formation-and-Obstacle-Avoidance-System';
 const report = path => `${repo}/blob/main/Report/${path}`;
-const figure = (file, alt, caption, compact = false) => `<figure class="research-figure${compact ? ' figure-medium' : ''}"><a href="${assets}${file}"><img src="${assets}${file}" alt="${alt}" loading="lazy"></a><figcaption>${caption}</figcaption></figure>`;
+const figure = (file, alt, caption, cls = '') => `<figure class="research-figure${cls ? ' ' + cls : ''}"><div class="figure-scroll"${cls.includes('figure-complex') ? ' tabindex="0" role="region" aria-label="Figure; scroll horizontally to view the full chart"' : ''}><a href="${assets}${file}"><img src="${assets}${file}" alt="${alt}" loading="lazy"></a></div><figcaption>${caption}</figcaption></figure>`;
 
 export function uavSwarmBody(project) {
  return `<nav class="back-link"><a href="../../#research">← Back to Research</a> &nbsp;/&nbsp; <a href="../../files/yihuan-huang-cv.pdf">CV</a></nav>
@@ -41,7 +41,7 @@ ${researchMetadata(project)}
 <li><strong>Estimator chattering.</strong> The theoretical boundary layer approaches zero, which amplifies numerical noise in a fixed-step solver. I added a small floor to keep the feedforward smooth.</li>
 </ul>
 
-${figure('simulink-model.png', 'Simulink model connecting leader and follower controllers, distributed estimator, attitude mapping, and quadrotor dynamics.', 'Implemented Simulink model. The leader controller and follower controller produce virtual forces; the estimator supplies acceleration feedforward; attitude extraction maps these commands into the quadrotor dynamics.')}
+${figure('simulink-model.png', 'Simulink model connecting leader and follower controllers, distributed estimator, attitude mapping, and quadrotor dynamics.', 'Implemented Simulink model. The leader controller and follower controller produce virtual forces; the estimator supplies acceleration feedforward; attitude extraction maps these commands into the quadrotor dynamics.','figure-complex read-600')}
 </section>
 
 <section id="ros2"><h2>From controller fusion to distributed execution</h2>
@@ -57,7 +57,7 @@ ${figure('simulink-model.png', 'Simulink model connecting leader and follower co
 <p>The estimator and potential-field methods came from my Pan and Wang reproductions. My integration joined their signals, coordinate conventions, and execution interfaces across Simulink and ROS 2/PX4 SITL, connecting formation response to a runnable distributed simulation.</p>
 <h3>Escaping a collinear obstacle trap</h3>
 <p>In the recorded wall experiment, the APF baseline stalled before the obstacle. Adding a rotating escape force with direction locking prevented repeated left/right reversals and allowed the leader to travel around the wall.</p>
-${figure('deadlock-comparison.png', 'Leader trajectories with and without rotating escape force in the collinear wall experiment.', 'Gazebo collinear-wall comparison. The rotating-force variant with direction locking bypasses the wall and finishes about 0.4 m from the goal in this leader-trajectory comparison. <a href="'+report('deadlock_ablation/deadlock_ablation_report.md')+'">Experiment report and data</a>.')}
+${figure('deadlock-comparison.png', 'Leader trajectories with and without rotating escape force in the collinear wall experiment.', 'Gazebo collinear-wall comparison. The rotating-force variant with direction locking bypasses the wall and finishes about 0.4 m from the goal in this leader-trajectory comparison. <a href="'+report('deadlock_ablation/deadlock_ablation_report.md')+'">Experiment report and data</a>.','figure-complex read-600')}
 </section>
 
 <section id="results"><h2>Results</h2>
@@ -66,7 +66,7 @@ ${figure('deadlock-comparison.png', 'Leader trajectories with and without rotati
 </ul>
 <h3>Disturbance compensation under wind</h3>
 <p>I also recorded a PD versus PD + LESO (LADRC) ablation in Gazebo SITL. In the wind phase, the LADRC run reached 1.4 m maximum and 0.8 m RMSE cross-track error, while the PD baseline reached 68.2 m and 40.6 m. Before wind onset, the maximum cross-track errors were 17.7 m for the PD baseline and 8.6 m for the LADRC run.</p>
-${figure('ladrc-ablation.png','Two panels showing the PD baseline diverging during the wind phase while the LADRC trajectory stays near the goal.','Recorded X–Y trajectories and cross-track error across the two Gazebo runs with PD and PD + LESO (LADRC).')}
+${figure('ladrc-ablation.png','Two panels showing the PD baseline diverging during the wind phase while the LADRC trajectory stays near the goal.','Recorded X–Y trajectories and cross-track error across the two Gazebo runs with PD and PD + LESO (LADRC).','figure-complex read-600')}
 <p>These experiments demonstrate the implemented path from separate paper reproductions to a working formation-and-avoidance pipeline in Simulink and ROS 2/PX4 simulation. The central outcome is the integration of neighbor-based acceleration estimation, bounded formation feedback, role-specific obstacle avoidance, and disturbance-compensated flight control.</p></section>
 
 <section id="resources"><h2>Code and references</h2>

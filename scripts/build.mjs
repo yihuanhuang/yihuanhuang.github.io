@@ -100,9 +100,13 @@ function preparePage(html, target) {
  const detailedFigures = new Set([
   'assets/late-swarm/framework.png', 'assets/late-swarm/commitment-results.png', 'assets/late-swarm/motion-style-results.png',
   'assets/late-swarm/compositional-mission.png', 'assets/late-swarm/state-dependent-realization.png',
-  'assets/westlake/mount-validation.png', 'assets/westlake/horizontal-error.png', 'assets/nomad/preprocessing-evaluation.png',
-  'assets/nomad/deployment-pipeline.png', 'assets/vla/fig03-expanded-validation.png', 'assets/vla/fig-training-rmse-18000.png', 'assets/vla/fig-gripper-comparison.png', 'assets/course/stirling-engine/model-comparison.png',
-  'assets/course/stirling-engine/cosimulation-en.png'
+  'assets/westlake/mount-validation.webp', 'assets/westlake/horizontal-error.png', 'assets/nomad/preprocessing-evaluation.webp',
+  'assets/nomad/deployment-pipeline.png', 'assets/vla/fig03-expanded-validation.png', 'assets/vla/fig-training-rmse-18000.png', 'assets/vla/fig-gripper-comparison.png', 'assets/course/stirling-engine/model-comparison.webp',
+  'assets/course/stirling-engine/cosimulation-en.png', 'assets/course/stirling-engine/stirling-speed-check.webp',
+  'assets/late-swarm/late-safety-factorial.webp', 'assets/nomad/nomad-waypoint-horizon.webp', 'assets/nomad/scene-evaluation.webp',
+  'assets/uav-swarm-control/simulink-model.png', 'assets/uav-swarm-control/deadlock-comparison.png', 'assets/uav-swarm-control/ladrc-ablation.png',
+  'assets/course/mobile-manipulator/writing-sequences.webp', 'assets/course/mobile-manipulator/course-layout-en.png',
+  'assets/course/ecg-signal-processing/raw-waveform-en.png', 'assets/course/ecg-signal-processing/filtered-waveform-en.png', 'assets/course/ecg-signal-processing/spectrum-comparison-en.png'
  ]);
  const sizeFor = src => {
   const key = relative(out,resolve(dirname(target),src)).replaceAll('\\','/');

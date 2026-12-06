@@ -26,11 +26,11 @@ ${fig('robot-course.jpg','The physical robot beside a colored-block station on t
 </tbody></table>
 <p class="table-note">The color is recorded during pickup; the character is chosen only after the third delivery cycle, so task state and arm motion stay separate.</p>
 ${fig('kinematic-sketch-en.png','Coordinate frames along the arm and at its writing tool.','Arm and tool coordinate frames used to connect writing geometry with joint motion.','figure-medium')}
-${fig('writing-sequences.png','Stored wrist angle across the executed waypoints for the two-stroke character, T, and the cross.','Programmed wrist-angle targets at each waypoint for the two-stroke character, T, and the cross.')}
+${fig('writing-sequences.webp','Stored wrist angle across the executed waypoints for the two-stroke character, T, and the cross.','Programmed wrist-angle targets at each waypoint for the two-stroke character, T, and the cross.','figure-complex read-600')}
 </section>
 <section id="results"><h2>Working task logic and physical writing</h2>
 <ul><li><strong>Three writing routines</strong> connect the robot’s saved color state to the selected character.</li><li><strong>Visual corner recognition</strong> links route geometry to station selection.</li><li><strong>Calibrated arm and base commands</strong> bring the selected writing sequence onto the team’s physical platform.</li></ul>
-${fig('course-layout-en.png','The assignment map with start, pickup, color delivery, and writing stations.','The complete team task: collect at B, deliver to color-matched stations, and return to the writing area.')}
+${fig('course-layout-en.png','The assignment map with start, pickup, color delivery, and writing stations.','The complete team task: collect at B, deliver to color-matched stations, and return to the writing area.','figure-complex read-600')}
 <p>This project gave me an early way to reason across perception, task state, and manipulation: select a task-relevant cue, preserve its meaning through the controller, and map it to a concrete physical action.</p>
 </section></article>${relatedCourses(slug)}`;
 }

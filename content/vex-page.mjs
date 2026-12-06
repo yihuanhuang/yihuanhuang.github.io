@@ -1,5 +1,5 @@
 const asset = '../../assets/vex/';
-const figure = (file, alt, caption, cls='') => `<figure class="research-figure ${cls}"><a href="${asset}${file}"><img src="${asset}${file}" alt="${alt}" loading="lazy"></a><figcaption>${caption}</figcaption></figure>`;
+const figure = (file, alt, caption, cls='') => `<figure class="research-figure ${cls}"><div class="figure-scroll"${cls.includes('figure-complex') ? ' tabindex="0" role="region" aria-label="Figure; scroll horizontally to view the full chart"' : ''}><a href="${asset}${file}"><img src="${asset}${file}" alt="${alt}" loading="lazy"></a></div><figcaption>${caption}</figcaption></figure>`;
 
 export function vexBody(project) {
  return `<nav class="back-link"><a href="../../#competitions">← Back to Robotics Competitions &amp; Leadership</a> &nbsp;/&nbsp; <a href="../../files/yihuan-huang-cv.pdf">CV</a></nav>

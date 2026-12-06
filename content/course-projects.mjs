@@ -40,7 +40,8 @@ export function courseNav() {
 
 export function figure(slug, file, alt, caption, cls = '') {
   const path = `../../assets/course/${slug}/${file}`;
-  return `<figure class="research-figure ${cls}"><a href="${path}"><img src="${path}" alt="${alt}" loading="lazy"></a><figcaption>${caption}</figcaption></figure>`;
+  const scrollAttrs = cls.includes('figure-complex') ? ' tabindex="0" role="region" aria-label="Figure; scroll horizontally to view the full chart"' : '';
+  return `<figure class="research-figure ${cls}"><div class="figure-scroll"${scrollAttrs}><a href="${path}"><img src="${path}" alt="${alt}" loading="lazy"></a></div><figcaption>${caption}</figcaption></figure>`;
 }
 
 export function sectionLinks(items) {

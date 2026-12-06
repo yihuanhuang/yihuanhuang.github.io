@@ -23,7 +23,7 @@
     2880,
     1560
   ],
-  "assets/late-swarm/late-safety-factorial.webp": [1739, 1750],
+  "assets/late-swarm/late-safety-factorial.webp": [1920, 1545],
   "assets/late-swarm/thumbnail.png": [
     2266,
     1148
@@ -72,7 +72,9 @@
     960,
     560
   ],
-  "assets/nomad/nomad-waypoint-horizon.webp": [1654, 1388],
+  "assets/nomad/nomad-waypoint-horizon.webp": [1920, 1155],
+  "assets/nomad/scene-evaluation.webp": [1260, 855],
+  "assets/nomad/preprocessing-evaluation.webp": [1260, 885],
   "assets/nomad/tita-external-poster.jpg": [
     720,
     1280
@@ -349,7 +351,10 @@
     1980,
     630
   ],
-  "assets/course/stirling-engine/stirling-speed-check.webp": [1946, 834],
+  "assets/course/stirling-engine/stirling-speed-check.webp": [1260, 675],
+  "assets/course/stirling-engine/model-comparison.webp": [1260, 645],
+  "assets/course/mobile-manipulator/writing-sequences.webp": [1920, 885],
+  "assets/westlake/mount-validation.webp": [1260, 795],
   "assets/course/stirling-engine/cooling-pv-en.png": [
     1012,
     811
