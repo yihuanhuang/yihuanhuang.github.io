@@ -1,4 +1,11 @@
 export const projects = [
+ {
+  slug: 'vision-guided-pushing',
+  title: 'Sensitivity of Vision-Guided Pushing to Localization Errors',
+  organization: 'Independent Research',
+  period: 'Dec 2026',
+  stub: true
+ },
  {slug:'end-effector-stabilization',title:'Visual-Inertial End-Effector Stabilization under Base Motion',organization:'WINDY Lab, Westlake University',period:'Jul–Oct 2026',role:'Visiting Research Student',advisor:'Prof. Shiyu Zhao',thumbnail:'westlake/thumbnail.jpg',imageAlt:'The physical WINDY Lab robotic arm used for end-effector stabilization.',summary:'Developed visual feedback and disturbance compensation on a real arm. After approximately 10 cm of base motion, final-10-s mean errors settled to 2.31 mm / 0.53°, estimated from SLAM and encoders.',links:[{label:'Control implementation',url:'https://github.com/yihuanhuang/windy-arm/tree/agent/link6-velocity-feedforward'}]},
  {slug:'late-swarm',title:'LATE-Swarm: Language-Guided UAV Swarm Reconfiguration',organization:'Chongqing University',period:'Mar–Sep 2026',role:'Method design, implementation &amp; evaluation',advisor:'Prof. Tao Jiang',thumbnail:'late-swarm/swarm-formation.jpg',imageAlt:'Sixteen UAVs in a complete circular formation in the recorded Gazebo simulation.',summary:'Designed a staged language-to-control framework and evaluated it in Gazebo simulation: 60/60 missions completed with 8–16 UAVs and 0.085 m mean tracking RMSE.',links:[{label:'Code',url:'https://github.com/yihuanhuang/LLM-UAVswarm-performance'}]},
  {slug:'nomad-navigation',title:'Adapting NoMaD for Interactive Navigation on TITA',organization:'Chongqing University',period:'Oct 2025–May 2026',role:'Core Developer',advisor:'Assoc. Prof. Can Pu',thumbnail:'nomad/thumbnail.jpg',imageAlt:'TITA deployment and camera-view waypoint predictions.',summary:'Adapted visual inputs and interactive goal handling around a pretrained navigation policy, then deployed and tested a camera-to-motion loop on the TITA wheeled-legged robot.',links:[{label:'Implementation',url:'https://github.com/yihuanhuang/NoMaD'}]},

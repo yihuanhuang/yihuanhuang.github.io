@@ -36,6 +36,10 @@ ${body}${returnLink}
 }
 
 function projectRow(p) {
+ if (p.stub) {
+  const url = `./projects/${p.slug}/`;
+  return `<tr><td class="research-entry"><div class="research-text"><h3 class="papertitle"><a href="${url}">${escape(p.title)}</a></h3><div class="entry-meta">${escape(p.organization)} · ${escape(p.period)}</div><div class="entry-links"><a href="${url}">webpage</a></div></div></td></tr>`;
+ }
  const status = p.slug === 'late-swarm' ? '<br><span class="status-marker"><span class="submission-status">Submitted to <strong>ICRA 2027</strong></span><span class="review-status"> · Under review</span></span>' : '';
  const authors = p.slug === 'late-swarm' ? '<div class="entry-authors"><strong>Yihuan Huang</strong>, Hongwei Chen, Jianxiang Wang, JianYu Kong, Tao Jiang</div>' : '';
  const thumbnailFile = p.slug === 'nomad-navigation' ? 'nomad/tita-external-poster.jpg' : p.thumbnail;
@@ -80,6 +84,12 @@ const projectRenderers = {
  'vla': vlaBody
 };
 function detail(p) {
+ if (p.stub) {
+  const metadata = `${p.organization} · ${p.period}`;
+  const body = `<nav class="back-link"><a href="../../#research">← Back to Research</a></nav>
+<article class="project-detail"><header><h1>${escape(p.title)}</h1><p>${escape(metadata)}</p></header></article>`;
+  return shell({title:`${p.title} | Yihuan Huang`,description:metadata,body,prefix:'../../'});
+ }
  const render = projectRenderers[p.slug];
  if (!render) throw new Error(`No implemented project page for ${p.slug}`);
  return shell({title:`${p.title} | Yihuan Huang`,description:p.summary,body:render(p),prefix:'../../'});
